@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flora Nutri — A natureza que transforma sua saúde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F2E6;
+    --cream-2:#F0E9D8;
+    --forest:#1A2E1A;
+    --forest-2:#1C3A1C;
+    --olive:#4A7A3F;
+    --olive-light:#6A9A5A;
+    --mustard:#E8A832;
+    --mustard-dark:#C4851A;
+    --clay:#B65C3B;
+    --leaf-green:#3CB371;
+    --leaf-bright:#2E8B57;
+    --green-vibrant:#4CAF50;
+    --green-bg:#E6F2E6;
+    --green-bg-2:#D4E8D4;
+    --ink:#1A2E1A;
+    --ink-soft:#4A5A4A;
+    --line:rgba(26,46,26,0.12);
+    --radius-lg:28px;
+    --radius-md:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    margin:0;
+    color:var(--forest);
+  }
+  p{margin:0;}
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 32px;}
+
+  /* ===== LEAF DECORATION ===== */
+  .leaf-deco{position:absolute;pointer-events:none;z-index:0;opacity:0.12;}
+  .leaf-deco svg{width:100%;height:auto;}
+  .leaf-deco-1{top:0;right:0;width:200px;transform:rotate(15deg);}
+  .leaf-deco-2{bottom:0;left:0;width:180px;transform:rotate(-20deg);}
+  .leaf-deco-3{top:50%;right:0;width:140px;transform:translateY(-50%) rotate(10deg);}
+  .leaf-deco-4{top:20%;left:0;width:160px;transform:rotate(-30deg);}
+  .leaf-deco-5{bottom:10%;right:5%;width:120px;transform:rotate(25deg);}
+
+  .section-leaf{display:inline-flex;align-items:center;gap:10px;margin-bottom:4px;}
+  .section-leaf svg{width:22px;height:22px;flex-shrink:0;}
+
+  /* ===== BUTTONS ===== */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:999px;
+    font-weight:600;font-size:15px;text-decoration:none;
+    border:1px solid transparent;cursor:pointer;transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-dark{background:var(--forest);color:var(--cream);}
+  .btn-dark:hover{background:var(--forest-2);}
+  .btn-outline{background:transparent;color:var(--forest);border-color:var(--line);}
+  .btn-outline:hover{background:rgba(26,46,26,0.06);}
+  .btn-mustard{background:var(--mustard);color:var(--forest);}
+  .btn-mustard:hover{background:var(--mustard-dark);color:var(--cream);box-shadow:0 4px 16px rgba(232,168,50,0.35);}
+  .btn-green{background:var(--leaf-green);color:#fff;}
+  .btn-green:hover{background:var(--leaf-bright);box-shadow:0 4px 16px rgba(60,179,113,0.35);}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;
+    color:var(--mustard-dark);
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mustard);}
+
+  .eyebrow-green{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;
+    color:var(--leaf-bright);
+  }
+  .eyebrow-green::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--leaf-green);}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(247,242,230,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--forest);}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:var(--forest);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .logo-mark::after{content:"";position:absolute;width:8px;height:8px;background:var(--leaf-green);border-radius:50%;top:4px;right:4px;opacity:0.7;}
+  .nav-links{display:flex;gap:30px;font-size:14.5px;font-weight:500;color:var(--ink-soft);}
+  .nav-links a{position:relative;text-decoration:none;color:inherit;transition:color .2s;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--leaf-green);transition:width .2s ease;border-radius:2px;}
+  .nav-links a:hover{color:var(--forest);}
+  .nav-links a:hover::after{width:100%;}
+  @media (max-width:760px){.nav-links{display:none;}}
+
+  /* HERO */
+  header.hero{padding:72px 0 40px;position:relative;overflow:hidden;}
+  header.hero::before{content:"";position:absolute;top:-120px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(60,179,113,0.08),transparent 70%);pointer-events:none;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:64px;align-items:center;position:relative;z-index:1;}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px;}}
+  .hero h1{font-size:52px;line-height:1.06;margin:18px 0 20px;}
+  @media (max-width:600px){.hero h1{font-size:36px;}}
+  .hero p.lead{font-size:17px;color:var(--ink-soft);max-width:460px;margin-bottom:30px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px;}
+  .stat-row{display:flex;gap:36px;flex-wrap:wrap;}
+  .stat{position:relative;}
+  .stat:not(:last-child)::after{content:"";position:absolute;right:-18px;top:50%;transform:translateY(-50%);width:1px;height:40px;background:var(--line);}
+  .stat b{display:block;font-family:'Fraunces',serif;font-size:26px;color:var(--forest);}
+  .stat span{font-size:13px;color:var(--ink-soft);}
+
+  .hero-visual{position:relative;}
+  .basket-card{
+    background:linear-gradient(180deg,#EFE6CE,#E4D7B6);
+    border-radius:var(--radius-lg);
+    padding:34px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .basket-card::after{content:"";position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:radial-gradient(circle,rgba(60,179,113,0.15),transparent 70%);pointer-events:none;}
+  .basket-card svg{width:100%;height:auto;}
+  .float-badge{
+    position:absolute;top:24px;left:24px;
+    background:var(--cream);border-radius:14px;padding:12px 16px;
+    box-shadow:0 12px 28px rgba(26,46,26,0.12);
+    font-size:13px;z-index:2;
+  }
+  .float-badge b{display:block;font-family:'Fraunces',serif;font-size:20px;color:var(--forest);}
+  .float-tag{
+    position:absolute;bottom:22px;left:24px;right:24px;
+    background:var(--forest);color:var(--cream);
+    border-radius:12px;padding:10px 16px;font-size:13px;font-weight:500;
+    display:flex;align-items:center;gap:8px;z-index:2;
+  }
+
+  /* CATEGORY BAND */
+  .band{background:linear-gradient(135deg,var(--forest),#1C3A1C);color:var(--cream);border-radius:var(--radius-lg);margin:36px auto;padding:60px 0;position:relative;overflow:hidden;}
+  .band::before{content:"";position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(60,179,113,0.12),transparent 70%);pointer-events:none;}
+  .band::after{content:"";position:absolute;bottom:-60px;left:-60px;width:180px;height:180px;background:radial-gradient(circle,rgba(232,168,50,0.08),transparent 70%);pointer-events:none;}
+  .band .wrap{display:grid;grid-template-columns:0.85fr 2fr;gap:40px;align-items:start;position:relative;z-index:1;}
+  @media (max-width:900px){.band .wrap{grid-template-columns:1fr;}}
+  .band h2{color:var(--cream);font-size:32px;margin-bottom:14px;}
+  .band .lead{color:#B8C8B8;font-size:15px;max-width:280px;}
+  .cat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media (max-width:700px){.cat-cards{grid-template-columns:1fr;}}
+  .cat-card{background:var(--cream);border-radius:18px;padding:26px 22px;color:var(--forest);position:relative;overflow:hidden;transition:transform .2s ease, box-shadow .2s ease;}
+  .cat-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(26,46,26,0.12);}
+  .cat-card::after{content:"🌿";position:absolute;bottom:-8px;right:-8px;font-size:40px;opacity:0.08;pointer-events:none;}
+  .cat-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--mustard),var(--mustard-dark));display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .cat-card h3{font-size:19px;margin-bottom:8px;}
+  .cat-card p{font-size:13.5px;color:var(--ink-soft);margin-bottom:18px;}
+  .cat-link{font-size:13.5px;font-weight:600;color:var(--leaf-bright);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:gap .2s;}
+  .cat-link:hover{gap:10px;}
+
+  /* CALCULATOR */
+  .calc-section{padding:70px 0;position:relative;overflow:hidden;}
+  .calc-grid{display:grid;grid-template-columns:1fr 0.85fr;gap:50px;align-items:center;position:relative;z-index:1;}
+  @media (max-width:900px){.calc-grid{grid-template-columns:1fr;}}
+  .calc-grid h2{font-size:32px;margin:10px 0 12px;max-width:420px;}
+  .calc-grid p.lead{color:var(--ink-soft);font-size:15px;max-width:420px;margin-bottom:30px;}
+  .slider-row{margin-bottom:22px;}
+  .slider-row label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px;}
+  .slider-row label span{font-weight:400;color:var(--ink-soft);}
+  .slider-row output{font-weight:600;color:var(--leaf-bright);}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:4px;
+    background:var(--cream-2);outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
+    background:var(--leaf-green);cursor:pointer;border:3px solid var(--cream);box-shadow:0 0 0 1px var(--line), 0 2px 8px rgba(60,179,113,0.3);
+    transition:transform .15s ease;
+  }
+  input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15);}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--leaf-green);cursor:pointer;border:3px solid var(--cream);box-shadow:0 0 0 1px var(--line),0 2px 8px rgba(60,179,113,0.3);}
+  .result-card{
+    background:var(--green-bg);border-radius:var(--radius-lg);padding:36px;
+    display:flex;flex-direction:column;align-items:flex-start;gap:16px;
+    border:1px solid rgba(60,179,113,0.15);
+  }
+  .jar-wrap{width:100%;display:flex;justify-content:center;margin-bottom:6px;}
+  .result-card .label{font-size:13.5px;color:var(--ink-soft);}
+  .result-card .value{font-family:'Fraunces',serif;font-size:38px;color:var(--leaf-bright);}
+  .result-card .sub{font-size:12.5px;color:var(--ink-soft);}
+
+  /* WHY */
+  .why{padding:60px 0 70px;position:relative;overflow:hidden;}
+  .why::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--leaf-green),var(--mustard),var(--leaf-green));}
+  .why h2{text-align:center;font-size:30px;margin-bottom:44px;}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;position:relative;z-index:1;}
+  @media (max-width:800px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+  .why-item{text-align:left;padding:24px;border-radius:var(--radius-md);background:var(--green-bg);border:1px solid rgba(60,179,113,0.1);transition:transform .2s ease, box-shadow .2s ease;}
+  .why-item:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(60,179,113,0.12);}
+  .why-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--leaf-green),var(--leaf-bright));display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:#fff;}
+  .why-item h3{font-size:17px;margin-bottom:6px;}
+  .why-item p{font-size:13.5px;color:var(--ink-soft);}
+
+  /* CTA BANNER */
+  .cta-banner{
+    background:linear-gradient(135deg,var(--mustard),#E8A832,#D89B3C);
+    border-radius:var(--radius-lg);
+    padding:60px 48px;margin:30px auto 70px;
+    display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;
+    position:relative;overflow:hidden;
+  }
+  .cta-banner::before{content:"🌿";position:absolute;bottom:-20px;left:-10px;font-size:120px;opacity:0.06;pointer-events:none;}
+  .cta-banner::after{content:"🌱";position:absolute;top:-10px;right:30px;font-size:80px;opacity:0.06;pointer-events:none;}
+  @media (max-width:760px){.cta-banner{grid-template-columns:1fr;text-align:left;}}
+  .cta-banner h2{font-size:30px;max-width:480px;color:var(--forest);}
+  .cta-banner p{color:#5A4318;font-size:14.5px;margin-top:10px;max-width:440px;}
+
+  /* TESTIMONIALS */
+  .testimonials{padding:40px 0 80px;position:relative;overflow:hidden;}
+  .testimonials::after{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--leaf-green),var(--mustard),var(--leaf-green));}
+  .testimonials h2{text-align:center;font-size:30px;margin-bottom:40px;}
+  .t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  @media (max-width:900px){.t-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.t-grid{grid-template-columns:1fr;}}
+  .t-card{background:var(--cream-2);border-radius:16px;padding:22px;font-size:13.5px;position:relative;transition:transform .2s ease, box-shadow .2s ease;}
+  .t-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(26,46,26,0.08);}
+  .t-card .quote-mark{color:var(--leaf-green);font-family:'Fraunces',serif;font-size:32px;line-height:1;margin-bottom:8px;}
+  .t-card .name{margin-top:14px;font-weight:600;font-size:13px;color:var(--forest);}
+  .stars{color:var(--mustard);font-size:14px;margin-top:10px;letter-spacing:2px;}
+
+  /* INSTAGRAM SECTION */
+  .instagram-sec{padding:50px 0;position:relative;}
+  .instagram-sec::before{content:"";position:absolute;inset:0;background:var(--green-bg);}
+  .instagram-grid{display:grid;grid-template-columns:0.85fr 1fr;gap:50px;align-items:center;position:relative;z-index:1;}
+  @media (max-width:800px){.instagram-grid{grid-template-columns:1fr;gap:30px;}}
+  .insta-stats{display:flex;gap:30px;margin-top:20px;}
+  .insta-stat{text-align:center;}
+  .insta-stat b{display:block;font-family:'Fraunces',serif;font-size:28px;color:var(--leaf-bright);}
+  .insta-stat span{font-size:12.5px;color:var(--ink-soft);}
+  .insta-handle{font-family:'Fraunces',serif;font-size:26px;color:var(--forest);margin:8px 0;}
+  .insta-link{display:inline-flex;align-items:center;gap:8px;color:var(--leaf-bright);font-weight:600;font-size:14px;text-decoration:none;margin-top:12px;transition:gap .2s;}
+  .insta-link:hover{gap:12px;}
+  .insta-feed{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .insta-feed-item{aspect-ratio:1;border-radius:12px;background:linear-gradient(135deg,var(--green-bg-2),var(--cream-2));display:flex;align-items:center;justify-content:center;font-size:28px;transition:transform .2s ease;}
+  .insta-feed-item:hover{transform:scale(1.03);}
+
+  /* FOOTER CTA */
+  .footer-cta{background:linear-gradient(135deg,var(--forest),#1C3A1C);color:var(--cream);border-radius:var(--radius-lg);margin:0 auto 24px;padding:26px 36px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;}
+  .footer-cta::after{content:"🌿";position:absolute;bottom:-10px;right:10px;font-size:60px;opacity:0.06;pointer-events:none;}
+  .footer-cta .left{display:flex;align-items:center;gap:12px;font-family:'Fraunces',serif;font-size:18px;}
+  footer{padding:30px 0 60px;font-size:13.5px;color:var(--ink-soft);}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;border-top:1px solid var(--line);padding-top:26px;}
+  .footer-grid a{text-decoration:none;color:var(--ink-soft);transition:color .2s;}
+  .footer-grid a:hover{color:var(--leaf-bright);}
+  .footer-logo{display:flex;align-items:center;gap:6px;font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:var(--forest);margin-bottom:10px;}
+  .footer-logo .dot{width:6px;height:6px;border-radius:50%;background:var(--leaf-green);display:inline-block;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">
+      <span class="logo-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C9 6 6 9 6 13a6 6 0 0012 0c0-4-3-7-6-11z" fill="#F7F2E6"/></svg>
+      </span>
+      Flora Nutri
+    </div>
+    <div class="nav-links">
+      <a href="#produtos">Produtos</a>
+      <a href="#economize">Monte sua cesta</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#depoimentos">Depoimentos</a>
+    </div>
+    <a class="btn btn-green" href="https://linktr.ee/ContatoFloraNutri" target="_blank" rel="noopener">🌿 Fale conosco</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="leaf-deco leaf-deco-1">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 10 C140 30 180 70 190 120 C195 145 185 170 160 185 C135 200 100 195 80 170 C55 140 30 90 40 50 C45 25 70 10 100 10Z" fill="#3CB371" opacity="0.15"/>
+      <path d="M100 25 C130 40 160 75 168 115 C172 132 165 152 145 163 C125 174 100 170 83 150 C65 128 48 90 55 58 C58 40 75 28 100 25Z" fill="#2E8B57" opacity="0.1"/>
+    </svg>
+  </div>
+  <div class="leaf-deco leaf-deco-4">
+    <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+      <path d="M80 5 C130 15 155 55 158 95 C160 125 145 150 115 160 C85 170 60 155 40 125 C20 90 10 45 30 20 C40 8 60 2 80 5Z" fill="#4CAF50" opacity="0.08"/>
+    </svg>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Fortaleza & região · há 6 anos</span>
+      <h1>A natureza que<br>transforma sua saúde.</h1>
+      <p class="lead">Castanhas, grãos, sementes e frutas secas selecionadas com curadoria criteriosa — para quem quer cuidar da alimentação sem complicar a rotina.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-dark" href="#produtos">🌱 Conheça nossos produtos</a>
+        <a class="btn btn-outline" href="https://linktr.ee/ContatoFloraNutri" target="_blank" rel="noopener">Fale conosco pelo WhatsApp</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>6+</b><span>anos de mercado</span></div>
+        <div class="stat"><b>13,1K</b><span>seguidores 📸</span></div>
+        <div class="stat"><b>92%</b><span>de aprovação</span></div>
+        <div class="stat"><b>+50</b><span>produtos 🌿</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="basket-card">
+        <div class="float-badge"><span style="font-size:16px;">🌿</span> Combo do mês<b>7 itens</b></div>
+        <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="200" cy="300" rx="150" ry="18" fill="#1A2E1A" opacity="0.08"/>
+          <path d="M110 150 L140 290 Q200 310 260 290 L290 150 Z" fill="#C9A15B"/>
+          <path d="M110 150 L290 150 L280 175 L120 175 Z" fill="#B98F49"/>
+          <circle cx="150" cy="120" r="34" fill="#8A5A32"/>
+          <circle cx="200" cy="100" r="40" fill="#B65C3B"/>
+          <circle cx="250" cy="122" r="30" fill="#D89B3C"/>
+          <circle cx="175" cy="150" r="20" fill="#4A7A3F"/>
+          <circle cx="225" cy="150" r="20" fill="#8A5A32"/>
+          <circle cx="200" cy="170" r="16" fill="#D89B3C"/>
+        </svg>
+        <div class="float-tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#F7F2E6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Curadoria feita à mão, item por item 🌿
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="produtos">
+  <div class="leaf-deco leaf-deco-2">
+    <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+      <path d="M90 5 C140 20 160 65 155 105 C150 140 125 160 90 170 C55 180 25 165 15 125 C5 85 10 35 35 15 C50 5 70 2 90 5Z" fill="#3CB371" opacity="0.08"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="section-leaf"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C9 6 6 9 6 13a6 6 0 0012 0c0-4-3-7-6-11z" fill="#3CB371"/></svg><span class="eyebrow-green">Categorias</span></div>
+      <h2>Um cardápio<br>de coisas boas<br>da terra.</h2>
+      <p class="lead">Linhas pensadas para diferentes momentos da sua rotina alimentar.</p>
+    </div>
+    <div class="cat-cards">
+      <div class="cat-card">
+        <div class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 14c0-5 4-10 8-10s8 5 8 10-4 6-8 6-8-1-8-6z" stroke="#26301C" stroke-width="1.6"/></svg></div>
+        <h3>Comece o dia</h3>
+        <p>Aveia, quinoa, chia e linhaça para um café da manhã de verdade.</p>
+        <a class="cat-link" href="https://linktr.ee/ContatoFloraNutri" target="_blank" rel="noopener">Descobrir →</a>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#26301C" stroke-width="1.6"/><path d="M12 8v8M8 12h8" stroke="#26301C" stroke-width="1.6"/></svg></div>
+        <h3>Energia real</h3>
+        <p>Castanha-do-pará, caju, amêndoas e nozes — o lanche que rende de verdade.</p>
+        <a class="cat-link" href="https://linktr.ee/ContatoFloraNutri" target="_blank" rel="noopener">Descobrir →</a>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v4M12 17v4M3 12h4M17 12h4" stroke="#26301C" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="#26301C" stroke-width="1.6"/></svg></div>
+        <h3>Cuide-se por dentro</h3>
+        <p>Suplementos, ômegas, chás e ervas selecionados com critério.</p>
+        <a class="cat-link" href="https://linktr.ee/ContatoFloraNutri" target="_blank" rel="noopener">Descobrir →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="calc-section" id="economize">
+  <div class="leaf-deco leaf-deco-3">
+    <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+      <path d="M70 3 C110 10 135 45 137 80 C139 110 125 135 100 138 C75 141 50 130 30 105 C10 75 5 35 25 15 C35 6 52 2 70 3Z" fill="#4CAF50" opacity="0.08"/>
+    </svg>
+  </div>
+  <div class="wrap calc-grid">
+    <div>
+      <span class="eyebrow-green">Monte sua cesta</span>
+      <h2>Veja quanto dá pra economizar comprando em combo.</h2>
+      <p class="lead">Ajuste os campos abaixo e descubra sua economia mensal ao trocar compras avulsas por um combo Flora Nutri.</p>
+
+      <div class="slider-row">
+        <label>Itens por semana <output id="itemsOut">4</output></label>
+        <input type="range" id="items" min="1" max="12" step="1" value="4">
+      </div>
+      <div class="slider-row">
+        <label>Preço médio avulso (por item) <output id="priceOut">R$ 18</output></label>
+        <input type="range" id="price" min="8" max="45" step="1" value="18">
+      </div>
+      <div class="slider-row">
+        <label>🍃 Economia média em combo <span>(sobre o valor avulso)</span> <output id="discOut">22%</output></label>
+        <input type="range" id="disc" min="10" max="35" step="1" value="22">
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="jar-wrap">
+        <svg width="120" height="150" viewBox="0 0 120 150">
+          <rect x="20" y="10" width="80" height="16" rx="6" fill="#8A5A32"/>
+          <path d="M15 26 h90 v90 a45 20 0 01-90 0 z" fill="none" stroke="#1A2E1A" stroke-width="2"/>
+          <clipPath id="jarClip"><path d="M15 26 h90 v90 a45 20 0 01-90 0 z"/></clipPath>
+          <rect id="fillRect" x="15" y="70" width="90" height="46" fill="#3CB371" clip-path="url(#jarClip)"/>
+        </svg>
+      </div>
+      <span class="label">🌿 Economia estimada</span>
+      <span class="value" id="savingsValue">R$ 63/mês</span>
+      <span class="sub">Comparado à compra avulsa dos mesmos itens no mercado.</span>
+      <a class="btn btn-green" href="https://linktr.ee/ContatoFloraNutri" target="_blank" rel="noopener">🌱 Montar meu combo</a>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="diferenciais">
+  <div class="leaf-deco leaf-deco-5">
+    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <path d="M60 2 C95 8 115 40 117 70 C119 95 105 118 80 118 C55 118 35 105 20 80 C5 50 5 15 25 5 C35 0 48 -1 60 2Z" fill="#2E8B57" opacity="0.08"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <h2><span style="color:var(--leaf-green);">🌿</span> Por que comprar com a Flora Nutri</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2c-4 2-8 3-8 3v7c0 6 4 9 8 10 4-1 8-4 8-10V5s-4-1-8-3z" stroke="#fff" stroke-width="1.6"/></svg></div>
+        <h3>🌱 100% natural</h3>
+        <p>Produtos sem conservantes, direto da origem até você.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>🍃 Curadoria criteriosa</h3>
+        <p>Seleção rigorosa e fornecedores homologados em cada lote.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#fff" stroke-width="1.6"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="#fff" stroke-width="1.6"/></svg></div>
+        <h3>🌿 Atendimento próximo</h3>
+        <p>Um time que te acompanha, não só te vende.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a5 5 0 019-3 5 5 0 019 3c0 5.5-7 10-7 10z" stroke="#fff" stroke-width="1.6"/></svg></div>
+        <h3>💚 Confiança de verdade</h3>
+        <p>Crescemos por indicação — 6 anos de clientes que voltam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cta-banner">
+    <div>
+      <h2>🌱 Pronta pra transformar sua rotina alimentar?</h2>
+      <p>Fale com a gente e monte um combo sob medida para você — em Fortaleza e região.</p>
+    </div>
+    <a class="btn btn-dark" href="https://linktr.ee/ContatoFloraNutri" target="_blank" rel="noopener">🌿 Fale conosco pelo WhatsApp</a>
+  </div>
+</div>
+
+<section class="testimonials" id="depoimentos">
+  <div class="wrap">
+    <h2>💚 Quem já experimentou</h2>
+    <div class="t-grid">
+      <div class="t-card">
+        <div class="quote-mark">🌿</div>
+        <p>Os produtos chegam sempre fresquinhos e o atendimento é super atencioso.</p>
+        <div class="stars">★★★★★</div>
+        <div class="name">Ana, cliente há 2 anos</div>
+      </div>
+      <div class="t-card">
+        <div class="quote-mark">🍃</div>
+        <p>Troquei os lanches do trabalho pelos combos e senti a diferença em poucas semanas.</p>
+        <div class="stars">★★★★★</div>
+        <div class="name">Rafael, cliente há 1 ano</div>
+      </div>
+      <div class="t-card">
+        <div class="quote-mark">🌱</div>
+        <p>Curadoria de verdade — dá pra ver que escolhem cada item com cuidado.</p>
+        <div class="stars">★★★★★</div>
+        <div class="name">Camila, cliente há 3 anos</div>
+      </div>
+      <div class="t-card">
+        <div class="quote-mark">💚</div>
+        <p>Indiquei pra família toda. Preço justo e qualidade que compensa.</p>
+        <div class="stars">★★★★★</div>
+        <div class="name">Marcos, cliente há 4 anos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="instagram-sec">
+  <div class="wrap">
+    <div class="instagram-grid">
+      <div>
+        <span class="eyebrow-green">📸 Siga-nos</span>
+        <div class="insta-handle">@flora.nutri</div>
+        <p style="color:var(--ink-soft);font-size:15px;margin:10px 0 8px;max-width:400px;">FLORA NUTRI | PRODUTOS NATURAIS 🌿<br>Fortaleza & regiões 📍 · 6 anos cultivando saúde!</p>
+        <a class="insta-link" href="https://instagram.com/flora.nutri" target="_blank" rel="noopener">Seguir no Instagram →</a>
+        <div class="insta-stats">
+          <div class="insta-stat"><b>13,1K</b><span>seguidores</span></div>
+          <div class="insta-stat"><b>834</b><span>publicações</span></div>
+          <div class="insta-stat"><b>6+</b><span>anos 📍</span></div>
+        </div>
+        <a class="insta-link" href="https://linktr.ee/ContatoFloraNutri" target="_blank" rel="noopener">linktr.ee/ContatoFloraNutri →</a>
+      </div>
+      <div class="insta-feed">
+        <div class="insta-feed-item">🌿</div>
+        <div class="insta-feed-item">🥜</div>
+        <div class="insta-feed-item">🌱</div>
+        <div class="insta-feed-item">🍃</div>
+        <div class="insta-feed-item">🥑</div>
+        <div class="insta-feed-item">🌾</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="footer-cta">
+    <div class="left">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C9 6 6 9 6 13a6 6 0 0012 0c0-4-3-7-6-11z" fill="#3CB371"/></svg>
+      Entre no mundo Flora Nutri 🌿
+    </div>
+    <a class="btn btn-mustard" href="https://linktr.ee/ContatoFloraNutri" target="_blank" rel="noopener">🌱 Conheça nossos produtos</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-logo">🌿 Flora Nutri <span class="dot"></span></div>
+      <p>Produtos naturais em Fortaleza, CE · há 6 anos cuidando da sua saúde. 🌱</p>
+    </div>
+    <div style="display:flex;gap:40px;flex-wrap:wrap;">
+      <div>
+        <p style="font-weight:600;color:var(--forest);margin-bottom:8px;">📞 Contato</p>
+        <p><a href="https://instagram.com/flora.nutri" target="_blank" rel="noopener">📸 @flora.nutri</a></p>
+        <p><a href="https://linktr.ee/ContatoFloraNutri" target="_blank" rel="noopener">🌿 linktr.ee/ContatoFloraNutri</a></p>
+      </div>
+      <div>
+        <p style="font-weight:600;color:var(--forest);margin-bottom:8px;">🌐 Explorar</p>
+        <p><a href="#produtos">🥜 Produtos</a></p>
+        <p><a href="#diferenciais">💚 Diferenciais</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const items = document.getElementById('items');
+  const price = document.getElementById('price');
+  const disc = document.getElementById('disc');
+  const itemsOut = document.getElementById('itemsOut');
+  const priceOut = document.getElementById('priceOut');
+  const discOut = document.getElementById('discOut');
+  const savingsValue = document.getElementById('savingsValue');
+  const fillRect = document.getElementById('fillRect');
+
+  function fmtBRL(n){
+    return 'R$ ' + n.toLocaleString('pt-BR', {maximumFractionDigits:0});
+  }
+
+  function update(){
+    const i = parseInt(items.value, 10);
+    const p = parseInt(price.value, 10);
+    const d = parseInt(disc.value, 10);
+
+    itemsOut.textContent = i;
+    priceOut.textContent = fmtBRL(p);
+    discOut.textContent = d + '%';
+
+    const weeklySavings = i * p * (d / 100);
+    const monthlySavings = Math.round(weeklySavings * 4.33);
+    savingsValue.textContent = fmtBRL(monthlySavings) + '/mês';
+
+    const maxSavings = 400;
+    const ratio = Math.min(monthlySavings / maxSavings, 1);
+    const fillHeight = 90 * ratio;
+    fillRect.setAttribute('y', 116 - fillHeight);
+    fillRect.setAttribute('height', fillHeight);
+  }
+
+  [items, price, disc].forEach(el => el.addEventListener('input', update));
+  update();
+</script>
+
+</body>
+</html>
